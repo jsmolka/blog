@@ -1,7 +1,7 @@
 ---
 title: "Coordinate Compression"
 tags: ["poi", "cycling", "programming"]
-date: 2026-10-30T07:35:47+01:00
+date: 2026-11-15T12:04:00+01:00
 type: post
 ---
 ```
@@ -10,11 +10,11 @@ area["ISO3166-1"="DE"][admin_level=2];
 way["highway"]["surface"~"^(gravel|fine_gravel|compacted|pebblestone)$"](area);
 out skel geom;
 ```
-Return all gravel roads [^gravel] in Germany and their geometry. This innocent looking [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) query forced Node.js to its knees. _"Cannot create a string longer than `0x1fffffe8` characters"_, it whispered with its dying breath. Limited to an internal string length of 512 MB, it was not prepared to deal with the data flooding in.
+Return all gravel roads [^gravel] in Germany and their geometry. This innocent-looking [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API) query forced Node.js to its knees. _"Cannot create a string longer than `0x1fffffe8` characters"_, it whispered with its dying breath. Limited to an internal string length of 512 MB, it was not prepared to deal with the data flooding in.
 
-[^gravel]: Gravel isn't well defined by the community, so I used my would-I-ride-that metic while looking at OSM's [unpaved surfaces](https://wiki.openstreetmap.org/wiki/Key:surface#Unpaved).
+[^gravel]: Gravel isn't well defined by the community, so I used my would-I-ride-that metic while looking at OpenStreetMap's [unpaved surfaces](https://wiki.openstreetmap.org/wiki/Key:surface#Unpaved).
 
-I had to switch the response type to `stream` and use the [stream-json](https://github.com/uhop/stream-json) library to parse it. The result measured 614 MB, despite only containing basic structural `skel` and geometric `geom` information. I stripped it down even further to just the polylines. 240 MB and 1,032,029 polylines with an average length of 10.15 coordinates to be exact.
+I had to switch the response type to `stream` and use the [stream-json](https://github.com/uhop/stream-json) library to parse it. The result measured 614 MB, despite only containing basic structural `skel` and geometric `geom` information. I stripped it down even further to just the polylines. 240 MB and 1,032,029 polylines with an average length of 10.15 coordinates, to be exact.
 
 
 ```js
@@ -31,7 +31,7 @@ I had to switch the response type to `stream` and use the [stream-json](https://
 614,312 KB -> 239,784 KB
 
 ## Simplify
-The first two rounds of compression are lossy. The polylines contain more detail than we need, so we drop as many coordinates as possible. There are [a couple algorithms](https://dulldrums.github.io/polygon-reduction-algorithms-demo/) to choose from and one of them is [Douglas--Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm). It recursively  divides a polyline into segments by including the most distant point from the current segment until all points are either included or within a given tolerance.
+The first two rounds of compression are lossy. The polylines are more detailed than necessary, so we drop as many coordinates as possible. There are a couple [algorithms](https://dulldrums.github.io/polygon-reduction-algorithms-demo/) to choose from. One of them is [Douglas--Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm). It recursively  divides a polyline into segments by including the most distant point from the current segment until all points are either included or within a given tolerance.
 
 Here are some examples of different tolerances applied to the same [polyline](https://poi.smolka.dev/#19.98/51.2961833/12.3971305):
 
@@ -43,7 +43,7 @@ Here are some examples of different tolerances applied to the same [polyline](ht
 - ![](img/simplify-2.0.png "Tolerance of 2 meters")
 {.fluent}
 
-I chose the 0.5 meters tolerance because it still looks smooth and close to the original compared to the other ones. Using it decreased the average polyline length by around 20% to 8.3 coordinates.
+I chose the 0.5 meters tolerance because it still looks smooth and close to the original. Using it decreased the average polyline length by around 20% to 8.3 coordinates.
 
 ```js
 [
@@ -58,7 +58,7 @@ I chose the 0.5 meters tolerance because it still looks smooth and close to the 
 239,784 KB -> 196,512 KB
 
 ## Precision
-The second lossy compression step concerns the [coordinate precision](https://wiki.openstreetmap.org/wiki/Precision_of_coordinates). More decimal places mean higher precision, but also more data. The following relation between decimal places and precision applies to latitudes:
+The second lossy compression step concerns the [precision of coordinates](https://wiki.openstreetmap.org/wiki/Precision_of_coordinates). More decimal places mean higher precision but also more data. The following relation between decimal places and precision applies to latitudes:
 
 | DD.dddddd° | Decimal places | DD°MM'SS.ssss" | Meters   |
 | ---------- | -------------- | -------------- | -------- |
@@ -72,7 +72,7 @@ The second lossy compression step concerns the [coordinate precision](https://wi
 | 0.0000001° | 7              | 0°00'00.0004"  | 0.011112 |
 {.tabular-nums}
 
-Longitudes have the same precision at the equator and get more accurate closer to the poles, because the distance between meridians decreases. So the values in the table above are the worst case in terms of precision. The obvious choice here is five decimal places, because it's neither too coarse nor too fine.
+Longitudes have the same precision at the equator and get more accurate closer to the poles as the distance between meridians decreases. So the values in the table above are the worst case in terms of precision. The obvious choice here is five decimal places, because it's neither too coarse nor too fine.
 
 ```js
 [
@@ -99,14 +99,14 @@ function offset(coordinates) {
   });
 }
 ```
-They are calculated across polyline boundaries. For the offset of a polyline's first coordinate, the previous polyline's last coordinate is used. As a result, the order of polylines has a minor influence on compression. There are four options to sort them:
+They are calculated across polyline boundaries. For the offset of a polyline's first coordinates, the previous polyline's last coordinates are used. As a result, the order of polylines has a minor influence on the compression efficiency. Here are four options to sort them:
 
 1. Random
-2. Sort query output by quad tile `out qt;`
+2. Sort output by quad tile `out qt;`
 3. Sort polylines by nearest neighbor
 4. Sort polylines optimally
 
-Option four is impossible for the data size, because it resembles the infamous [traveling salesman problem](https://en.wikipedia.org/wiki/Travelling_salesman_problem) and thus is NP-hard. The second best option, sorting by nearest neighbors, yields a [minor compression improvement](https://github.com/jsmolka/poi/commit/1ffb6adfa8fea924f4425c73d0883f76834c2a26) compared to the others and also takes some load off the Overpass server because it doesn't need to sort.
+Option four is impossible for the data size, because it resembles the infamous [traveling salesman problem](https://en.wikipedia.org/wiki/Travelling_salesman_problem) and thus is NP-hard. The second best option, sorting by nearest neighbors, yields a [minor compression improvement](https://github.com/jsmolka/poi/commit/1ffb6adfa8fea924f4425c73d0883f76834c2a26) compared to the others and also takes some load off the Overpass server because it doesn't need to sort itself.
 
 ```js
 [
@@ -120,7 +120,7 @@ Option four is impossible for the data size, because it resembles the infamous [
 148,188 KB -> 72,932 KB
 
 ## Zigzag
-This step acts as preparation for the last one. We need to convert signed integers to unsigned ones while preserving a one-to-one mapping. To achieve that, we use the zigzag algorithm. If the offset is positive we zig `offset * 2 `, otherwise we zag `-offset * 2 - 1`.
+This step acts as preparation for the binary encoding. We need to convert signed integers to unsigned ones while preserving a one-to-one mapping. To achieve that, we use the zigzag algorithm. If the offset is positive, we zig `offset * 2 `, otherwise we zag `-offset * 2 - 1`.
 
 ```js
 function zigzag(offset) {
@@ -128,7 +128,7 @@ function zigzag(offset) {
 }
 ```
 
-The next step also works best with small numbers. Fortunately, small offsets are the most frequent in polylines, so there is no reason to use a more complicated alternative like [Huffman coding](https://en.wikipedia.org/wiki/Huffman_coding).
+The encoding also works best with small numbers. Fortunately, small offsets are the most frequent in polylines by nature, so there is no reason to use a more complicated alternative like [Huffman coding](https://en.wikipedia.org/wiki/Huffman_coding).
 
 ![](img/offset-distribution.png "Offset distribution excluding zero")
 
@@ -144,7 +144,7 @@ The next step also works best with small numbers. Fortunately, small offsets are
 72,932 KB -> 69,300 KB
 
 ## Encode
-In the last step we convert the zigzagged offsets into binary data. For that, we use [variables integers](https://en.wikipedia.org/wiki/Variable-length_integer), a base-128 integer encoding that can, as the name suggests, span a variable number of bytes depending on its size. The lower bits of a byte contain the data, while the upper bit defines whether or the integer continues in the next byte. Compared to other encodings, small numbers take up very little space, which makes it ideal for our use case.
+In the last step, we convert the zigzagged offsets into binary data. For that, we use [variables integers](https://en.wikipedia.org/wiki/Variable-length_integer), a base-128 integer encoding that can, as the name suggests, span a variable number of bytes depending on its size. The lower bits of a byte contain the data, while the upper bit defines whether or not the integer continues in the next byte. Compared to other encodings, small numbers take up very little space, which makes it ideal for our use case.
 
 ```js
 function writeVarint(out, value) {
@@ -156,33 +156,37 @@ function writeVarint(out, value) {
 }
 ```
 
-We also need to include the line's length in the encoded data. Otherwise we wouldn't know when they start or stop once we get to decoding.
-
-<!-- Todo: sequential with 0 lng/lat: calculation -->
+We also need to include the polyline's length in the encoded data. Otherwise we wouldn't know when to stop once we get to decoding.
 
 ```js
-0x04,                   // Length
-0xe0, 0x03, 0xc8, 0x05, // [(480 & 0x7f) | 0x80, (480 >> 7) & 0x7f, ...]
-0x8f, 0x01, 0x25,       // [(143 & 0x7f) | 0x80, (143 >> 7) & 0x7f, ...]
-0x59,       0x1d,       // [89 & 0x7f, ...]
-0x67,       0x25        // [103 & 0x7f, ...]
+0x04,       // Length: 4
+0xe0, 0x03, // 1 lng: (480 & 0x7f) | 0x80, (480 >>> 7) & 0x7f
+0xc8, 0x05, // 1 lat: (712 & 0x7f) | 0x80, (712 >>> 7) & 0x7f
+0x8f, 0x01, // 2 lng: (143 & 0x7f) | 0x80, (143 >>> 7) & 0x7f
+0x25,       // 2 lat: 37
+0x59,       // 3 lng: 89
+0x1d,       // 3 lat: 29
+0x67,       // 4 lng: 103
+0x25        // 4 lat: 37
 ```
 
 69,300 KB -> 20,390 KB
 
 ## Conclusion
-Now all that's left to do is zip up the data and the wrap up post. We went from 614 MB down to 18 MB. That's a 97% reduction. Here is each steps with its size:
+We have reached the end. I can't think of any other way to improve the compression. Now all that's left to do is zip up the data, which leaves us at 18 MB, a 97% reduction relative to the raw data. If we compare it to [Google's polyline codec](https://developers.google.com/maps/documentation/utilities/polylinealgorithm), our custom one is around 20% smaller.
 
-| Step      | Description                                | Size [KB] |
-| --------- | ------------------------------------------ | --------: |
-| Raw       | Raw data returned by the Overpass API      |   614,312 |
-| Geometry  | Remove all but geometric data              |   239,784 |
-| Simplify  | Simplify polylines with a tolerance of 0.5 |   196,512 |
-| Precision | Round coordinates to 5 decimal places      |   148,188 |
-| Offset    | Store offset to previous coordinates       |    72,932 |
-| Zigzag    | Convert negative to positive numbers       |    69,300 |
-| Encode    | Encode  using variable integers            |    20,390 |
-| Compress  | Compress with deflate                      |    17,501 |
+Here is a recap of each step with its corresponding size:
+
+| Step      | Description                                       | Size [KB] |
+| --------- | ------------------------------------------------- | --------: |
+| Raw       | Raw data returned by the Overpass API             |   614,312 |
+| Geometry  | Remove all but geometric data                     |   239,784 |
+| Simplify  | Simplify polylines with a tolerance of 0.5 meters |   196,512 |
+| Precision | Round coordinates to 5 decimal places             |   148,188 |
+| Offset    | Store offset to previous coordinates              |    72,932 |
+| Zigzag    | Convert signed to unsigned integers               |    69,300 |
+| Encode    | Encode using variable integers                    |    20,390 |
+| Compress  | Compress using deflate                            |    17,501 |
 {.tabular-nums}
 
-But with great datasets come great performance problems. To be continued...
+But with great datasets come great performance problems. To be continued.

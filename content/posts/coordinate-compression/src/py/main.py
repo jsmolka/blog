@@ -1,4 +1,5 @@
 import json
+
 import matplotlib.pyplot as plt
 from matplotlib.ticker import StrMethodFormatter
 
@@ -13,10 +14,10 @@ WINDOW = 125
 
 def load():
     with open("./offset-distribution.json") as f:
-        data = json.load(f)
+        distribution = json.load(f)
 
-    drop = [0]
-    counts = {offset: count for offset, count in data if offset not in drop}
+    drop = {0}
+    counts = {offset: count for offset, count in distribution if offset not in drop}
     offsets = [offset for offset in range(-WINDOW, WINDOW + 1) if offset not in drop]
     values = [counts.get(offset, 0) for offset in offsets]
 
