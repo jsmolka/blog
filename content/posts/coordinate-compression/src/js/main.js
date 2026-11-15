@@ -1,3 +1,4 @@
+import codec from '@googlemaps/polyline-codec';
 import Flatbush from 'flatbush';
 import { writeFileSync } from 'fs';
 import simplify_ from 'simplify-js';
@@ -127,35 +128,35 @@ async function main() {
   const step2 = sort(step1);
   writeFileSync('./data/2-sort.json', JSON.stringify(step2));
   console.log('# sort');
-  console.log('data:', step2[sample]);
+  console.log('sample:', step2[sample]);
   stats(step2);
 
   const step3 = simplify(step2);
   writeFileSync('./data/3-simplify.json', JSON.stringify(step3));
   console.log('\n# simplify');
-  console.log('data:', step3[sample]);
+  console.log('sample:', step3[sample]);
   stats(step3);
 
   const step4 = precision(step3);
   writeFileSync('./data/4-precision.json', JSON.stringify(step4));
   console.log('\n# precision');
-  console.log('data:', step4[sample]);
+  console.log('sample:', step4[sample]);
 
   const step5 = offset(step4);
   writeFileSync('./data/5-offset.json', JSON.stringify(step5));
   console.log('\n# offset');
-  console.log('data:', step5[sample]);
+  console.log('sample:', step5[sample]);
 
   const step6 = zigzag(step5);
   writeFileSync('./data/6-zigzag.json', JSON.stringify(step6));
   console.log('\n# zigzag');
-  console.log('data:', step6[sample]);
+  console.log('sample:', step6[sample]);
 
   const step7 = encode(step6);
   writeFileSync('./data/7-encode.bin', step7);
   console.log('\n# encode');
   console.log(
-    'data:',
+    'sample:',
     step6[sample].map((coordinates) =>
       coordinates.map((coordinate) =>
         writeVarint([], coordinate)
@@ -167,6 +168,10 @@ async function main() {
 
   const step8 = await compress(step7);
   writeFileSync('./data/8-compress.bin', step8);
+
+  const google = step3.map((polyline) => codec.encode(polyline, 5));
+  writeFileSync('./data/google.json', JSON.stringify(google));
+  writeFileSync('./data/google.bin', await compress(google));
 }
 
 main();

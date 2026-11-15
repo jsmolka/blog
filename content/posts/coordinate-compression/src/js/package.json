@@ -6,6 +6,7 @@
     "main": "node main.js"
   },
   "dependencies": {
+    "@googlemaps/polyline-codec": "^1.0.28",
     "flatbush": "^4.7.0",
     "simplify-js": "^1.2.4"
   }
