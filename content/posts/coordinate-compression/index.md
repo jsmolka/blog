@@ -60,16 +60,16 @@ I chose the 0.5 meters tolerance because it still looks smooth and close to the 
 ## Precision
 The second lossy compression step concerns the [precision of coordinates](https://wiki.openstreetmap.org/wiki/Precision_of_coordinates). More decimal places mean higher precision but also more data. The following relation between decimal places and precision applies to latitudes:
 
-| DD.dddddd° | Decimal places | DD°MM'SS.ssss" | Meters   |
-| ---------- | -------------- | -------------- | -------- |
-| 1°         | 0              | 1°             | 111,120  |
-| 0.1°       | 1              | 0°06'          | 11,112   |
-| 0.01°      | 2              | 0°00'36"       | 1,111.2  |
-| 0.001°     | 3              | 0°00'03.6"     | 111.12   |
-| 0.0001°    | 4              | 0°00'00.36"    | 11.112   |
-| 0.00001°   | 5              | 0°00'00.04"    | 1.1112   |
-| 0.000001°  | 6              | 0°00'00.004"   | 0.11112  |
-| 0.0000001° | 7              | 0°00'00.0004"  | 0.011112 |
+| DD.dddddd° | Decimal places | Meters   |
+| ---------- | -------------- | -------- |
+| 1°         | 0              | 111,120  |
+| 0.1°       | 1              | 11,112   |
+| 0.01°      | 2              | 1,111.2  |
+| 0.001°     | 3              | 111.12   |
+| 0.0001°    | 4              | 11.112   |
+| 0.00001°   | 5              | 1.1112   |
+| 0.000001°  | 6              | 0.11112  |
+| 0.0000001° | 7              | 0.011112 |
 {.tabular-nums}
 
 Longitudes have the same precision at the equator and get more accurate closer to the poles as the distance between meridians decreases. So the values in the table above are the worst case in terms of precision. The obvious choice here is five decimal places, because it's neither too coarse nor too fine.
@@ -110,7 +110,7 @@ Option four is impossible for the data size, because it resembles the infamous [
 
 ```js
 [
-  [240, 356], // [957208 - 957448, 5186847 - 5187203]
+  [240, 356], // [957208 - 956968, 5186847 - 5186491]
   [-72, -19], // [957136 - 957208, 5186828 - 5186847]
   [-45, -15], // [957091 - 957136, 5186813 - 5186828]
   [-52, -19]  // [957039 - 957091, 5186794 - 5186813]
