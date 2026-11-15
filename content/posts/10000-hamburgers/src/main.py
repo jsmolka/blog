@@ -1,15 +1,16 @@
 import argparse
-import fitparse
 import glob
 import io
 import json
-import matplotlib.pyplot as plt
-import numpy as np
 import os
 import xml.etree.ElementTree as ET
-from dateutil.relativedelta import relativedelta
+from datetime import UTC, datetime
+
+import fitparse
+import matplotlib.pyplot as plt
+import numpy as np
 from dateutil.parser import parse
-from datetime import datetime, UTC
+from dateutil.relativedelta import relativedelta
 
 plt.rcParams["font.family"] = "Inter"
 
