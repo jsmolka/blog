@@ -6,7 +6,7 @@ type: post
 ---
 > In a restless search for new opportunities and new ways of living\
 > The mystery and the promise of distant horizons\
-> Always have called men forward\
+> Always have called men forward
 >
 > <cite>[Where The Skies End intro](https://www.youtube.com/watch?v=1DHY4cgQwE8), quote from [To New Horizons](https://www.youtube.com/watch?v=tAz4R6F0aaY&t=55s)</cite>
 
@@ -175,7 +175,7 @@ The song culminates in probably the best bridge of the album:
 > But you didn't need to hear me\
 > 'Cause you were supraliminal\
 > Knew me without an uttered word\
-> You always seemed to know me\
+> You always seemed to know me
 >
 > An ethereal feeling\
 > That I cannot describe\
@@ -183,7 +183,7 @@ The song culminates in probably the best bridge of the album:
 > Something that I cannot hide\
 > How you illuminate\
 > In a profound way, I feel your space\
-> I can't explain this place you're taking me\
+> I can't explain this place you're taking me
 
 Its spoken outro foreshadows the next song:
 
@@ -191,7 +191,7 @@ Its spoken outro foreshadows the next song:
 > "Beware, do not fly too close to the sun\
 > The blaze will surely melt those wings."\
 > But alas, he fell\
-> His cries, swallowed by the sea\
+> His cries, swallowed by the sea
 
 ![](img/symbol-otherworldly.png)
 {.w-25}
@@ -256,20 +256,20 @@ You'll never go through them
 > Fell out of the air and you broke your wings\
 > Like you're doing every other time\
 > Made a new pair out of broken things\
-> To give it all another try\
+> To give it all another try
 
 The song starts with Icarus falling from the sky yet again, but he is determined to keep trying. He builds a _new pair_ of wings from _broken things_, hinting that he himself might be broken and that, without fixing himself first, he will never be able to achieve what he is striving for.
 
 > And you climb right up to the highest peaks\
 > And reach out to the edge of the world you seek\
 > Afraid of heights so you don't believe\
-> You could ever be good enough\
+> You could ever be good enough
 
 Filled with false pride, he is unwilling to learn and faces the hardest challenges without a solid foundation. He feels compelled to seek greatness but is simultaneously afraid of it, feeling inherently unworthy.
 
 > Head in the clouds\
 > Buried your feet in thе ground\
-> Telling yourself it's the world that holds you down\
+> Telling yourself it's the world that holds you down
 
 He stands on the _highest peaks_ with his _head in the clouds_, while simultaneously burring his _feet in the ground_. He tells himself that the weight of the whole world is holding him back instead of recognizing that it is he himself.
 
@@ -277,7 +277,7 @@ He stands on the _highest peaks_ with his _head in the clouds_, while simultaneo
 > And your chest pumped up\
 > The replica of a runner-up\
 > You were made for skies but you called your bluff\
-> Now you'll never be good enough\
+> Now you'll never be good enough
 
 He acts tough and confident because he is Icarus, the son of master craftsman Daedalus. He was _made for skies_, but doesn't even believe it himself. Instead, he will always be the _replica of a runner-up_, destined to be second, and _never be good enough_.
 
@@ -286,7 +286,7 @@ He acts tough and confident because he is Icarus, the son of master craftsman Da
 > Your wings you never could change\
 > Always the victim, into the flames again\
 > Go on then, Icarus, take your turn\
-> You'll never go through thеm\
+> You'll never go through thеm
 
 He refuses to change and repeats the same mistakes over and over again but blames the world around him for his failure --- _always the victim_.
 
@@ -347,21 +347,21 @@ Like watching the Earth rise
 > I push my feet to the edge\
 > I look and I face my world\
 > This lonely scene, I take it in\
-> It's hard to say where all of it begins and I end\
+> It's hard to say where all of it begins and I end
 
 The song starts with the description of a lonely person. It's a beautiful metaphor given the context of the Earthrise image. The feeling of loneliness emerging in oneself while standing on the moon's desolate surface and looking back at Earth is probably something most people can imagine.
 
 > I walk these streets of loneliness\
 > A tranquil sea on all horizons\
 > This empty scene of might-have-beens\
-> I stare at starless skies that call to me and I still wish\
+> I stare at starless skies that call to me and I still wish
 
 The narrator is surrounded by deserted streets and a _tranquil sea on all horizons_, trapped inside an _empty scene_ of endless, unmaterialized possibilities. Staring at and being called upon by _starless skies_ implies loneliness and hopelessness, but despite that he hasn't given up.
 
 > And I waited for the sky to change but, oh, it never did\
 > And I almost dropped my head and lost my faith\
 > Then I saw you from a distance, you were worlds away\
-> Oh, but you had me from the vision, I never looked away again\
+> Oh, but you had me from the vision, I never looked away again
 
 He has almost lost faith, but ends up falling in love with a person _worlds away_. This could either be meant literally, as in "distance," or metaphorically, as in "out of his league".
 
@@ -369,14 +369,14 @@ He has almost lost faith, but ends up falling in love with a person _worlds away
 > Cerulean pouring in from your eyes\
 > Just a hollow moon that you colorize\
 > So powerful, I feel so small but so alive\
-> Like watching the Earth rise\
+> Like watching the Earth rise
 
 The chorus opens with a beautiful wordplay on falling in love and sunsets. It then continues mentioning the [hollow moon](https://en.wikipedia.org/wiki/Hollow_Moon), a pseudoscientific hypotheses by sci-fi writer [H. G. Wells](https://en.wikipedia.org/wiki/H._G._Wells) about the moon's interior being inhabited by aliens. It might be a metaphor for the narrator feeling empty and hollow himself. The void is then filled and the grey moon colorized by [cerulean](https://en.wikipedia.org/wiki/Cerulean), a sky blue color, possibly referring to the eye color of this love interest.
 
 > They said that we both were too different\
 > That all of the shine would fade away\
 > But I wish that I never listened\
-> 'Cause you pulled me through the grey\
+> 'Cause you pulled me through the grey
 
 The narrator regrets listening to others calling the relationship impossible and doomed to fail because it was the only thing filling his grey, monotonous life with color and worth living.
 
@@ -463,7 +463,7 @@ I disappear, disappear
 > 'Cause it was cold as ice\
 > And I keep saying that I'm okay with it\
 > But that's another lie\
-> The truth is I've been dying slowly\
+> The truth is I've been dying slowly
 
 The narrator is finding himself in a one-sided relationship. His partner doesn't return his affection and instead acts emotionally _numb_ and _cold as ice_. He tricks himself into thinking that this behavior is okay, but knows deep down that it's just _another lie_, which is going to ruin him.
 
@@ -472,7 +472,7 @@ The narrator is finding himself in a one-sided relationship. His partner doesn't
 > A parting scene of apathy\
 > In an instant shift to a\
 > Stone heart, paired with empty eyes\
-> That stared right through mine\
+> That stared right through mine
 
 His partner, on the other hand, is completely indifferent to the whole situation. The loss of love seems to have happened in an _instant_. Their heart turned to stone, and the empty, emotionless eyes stare right through our narrator, not even acknowledging his existence.
 
@@ -480,7 +480,7 @@ His partner, on the other hand, is completely indifferent to the whole situation
 > Make you feel my pain\
 > If you had empathy, you'd see I'd changed\
 > But like a ghost in your presence, I dissipate\
-> I tried it all, it's all in vain\
+> I tried it all, it's all in vain
 
 The partner is described as having no empathy. The narrator tried to rekindle their relationship, but ended up failed. _If you had empathy, you'd see I'd changed_ hints that he might be at fault, but this theory isn't explored further.
 
@@ -489,7 +489,7 @@ The partner is described as having no empathy. The narrator tried to rekindle th
 > It was only in my mind\
 > It's hard to come to grips\
 > That you still exist\
-> When it feels just like you died\
+> When it feels just like you died
 
 The narrator is losing his mind. The whole situation doesn't feel real to him. The pain is so great that it feels like mourning a dead person, despite his partner still being alive.
 
@@ -498,7 +498,7 @@ The narrator is losing his mind. The whole situation doesn't feel real to him. T
 > Perform a trick before your eyes\
 > I'll evaporate\
 > Gone without a trace\
-> Off the radar, out of sight\
+> Off the radar, out of sight
 
 The ended relationship is affecting the narrator horrendously and drives him to consider suicide. The song ends with the words _I disappear, disappear_ and leaves little room for interpretation. After that, the music goes quiet for while and is then followed by the only [through-composed outro of the album](https://www.youtube.com/watch?v=m-8n9YyfBB8&t=280s). Its adventurous sound gives hope for a better ending to the narrator's story.
 
@@ -566,7 +566,7 @@ This endless endeavor
 > Into the arms of the broken\
 > Accept this fate\
 > Exposed to the world in the open\
-> To drift from all I know\
+> To drift from all I know
 
 The first verse describes the moments following a tragic event. The narrator is emotionally torn apart, separated, by what happened and resigns to the pain by falling into the _arms of the broken_. He accepts his fate but feels vulnerable because he is exposed to the whole world, out in the open for everyone to see. This causes him to drift away from friends and family, reinforcing the feeling of loss, disconnection and isolation.
 
@@ -574,7 +574,7 @@ The first verse describes the moments following a tragic event. The narrator is 
 > Out to the depths of an ocean\
 > A castaway\
 > I suffer the death of emotion\
-> Between the waves of woe\
+> Between the waves of woe
 
 The isolation overwhelms our narrator. He goes on a _lonely wade_ out to the ocean and ends up shipwrecked. Emotionally numb with only the _waves of woe_ crashing against the broken remains of the ship that he used to call himself.
 
@@ -583,14 +583,14 @@ The isolation overwhelms our narrator. He goes on a _lonely wade_ out to the oce
 > So, North Star come, North Star come\
 > In the wake of my own confines\
 > I will wait for the day you call through the skylines\
-> And I'll be waiting, I'll be waiting\
+> And I'll be waiting, I'll be waiting
 
 He is _lost in the world_. _Star-crossed_, destined to fail, and _looking out for a light_. A _North Star_ to guide him through the rest of his life. Despite the chances being slim, he is filled with hope to one day reconnect with his significant other once again.
 
 > (Oh-Woah, Oh-Woah) I'm gone without you\
 > (Oh-Woah, Oh-Woah) Could it be forever?\
 > (Oh-Woah, Oh-Woah) Go on without you\
-> (Oh-Woah, Oh-Woah) This endless endeavor\
+> (Oh-Woah, Oh-Woah) This endless endeavor
 
 The narrator doesn't feel whole without his partner and fears that he has to go on _this endless endeavor_ alone.
 
@@ -662,14 +662,14 @@ The album ends with [Something Wicked](https://www.youtube.com/watch?v=CDq5TO05N
 > The crucifix in my hand's a lie\
 > 'Cause nothing ever kills you\
 > I've watered down the pain 'til the well went dry\
-> So pray for rain\
+> So pray for rain
 
 The lyrics are littered with biblical references. The narrator describes the thing inside of him as so profoundly evil, that even a _crucifix_ can't kill it. He tried everything in his power to stop it, but had to resign eventually. _So pray for rain_ is a warning that only a divine intervention can prevent him from losing control and a sign of things to come.
 
 > And it clawеd\
 > Back in the world again\
 > Here for a nеw revenge\
-> An enemy I can't condemn\
+> An enemy I can't condemn
 
 It isn't the first confrontation between the two. The thing is coming back for _a new revenge_, having lost the fight once before. The narrator is unsure how to feel about it. On one hand, he describes it as an enemy, something he hates and doesn't want in his life. On the other hand, he _can't condemn_ it, feeling like its existence is justified --- a natural part of himself.
 
@@ -682,7 +682,7 @@ As we enter the bridge, the song turns from calm to violent:
 > How can I tell if the sky is falling?\
 > How can I fix what there is no mending?\
 > How can I tell if I am not well?\
-> I've lost myself, I have come undone\
+> I've lost myself, I have come undone
 >
 > And all of the horses\
 > And all of the men\
@@ -691,12 +691,12 @@ As we enter the bridge, the song turns from calm to violent:
 > When all of the forces\
 > Have been overrun\
 > You'll whisper, serpent tongue\
-> What you fear you have become\
+> What you fear you have become
 
 After that, the silence returns and a piano starts playing. The narrator has lost the fight with his inner darkness. The album concludes with the whispered words _Something wicked this way comes_, a theme that has been referenced in a [newer single](https://www.youtube.com/watch?v=E2uwT_SctB0):
 
 > Lock your windows, close your doors and hide\
-> Something wicked has got inside\
+> Something wicked has got inside
 
 ![](img/symbol-something-wicked.png)
 {.w-25}
@@ -733,6 +733,6 @@ Finally, it's out of my system. This was a hard post to write, especially given 
 > And it's promise of the unknown\
 > Has forever fathered the impulse\
 > To seek for new things in new places\
-> New horizons\
+> New horizons
 >
 > <cite>[Where The Skies End outro](https://www.youtube.com/watch?v=1DHY4cgQwE8&t=277s), quote from [To New Horizons](https://www.youtube.com/watch?v=tAz4R6F0aaY&t=108s)</cite>
