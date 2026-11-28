@@ -189,4 +189,4 @@ Here is a recap of each step with its corresponding size:
 | Compress  | Compress using deflate                            |    17,501 |
 {.tabular-nums}
 
-But with great datasets come great performance problems. To be continued.
+But with great datasets come great performance problems. [To be continued](/posts/tiling-trauma).
