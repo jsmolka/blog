@@ -21,27 +21,29 @@ It seems like the barely used DRAM sitting in my own computer wasn't enough.
 I wanted to report some precise numbers here, but the heap size of Chrome and its usage displayed in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
 
 ## deck.gl
-The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. It uses the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] to dynamically load only the needed data for the current map viewport.
+The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles for the map's current viewport.
 
 [^title]: I came up with the title of this post while writing the deck.gl implementation. It sounded nice and kept the alliteration theme of the series going. The final implementation doesn't even use tiles, so there's that.
 
-1. Decode the binary data and move it to a web worker
+The workflow looks something like this:
+
+1. Decode the binary data and transfer it to a web worker
 2. Build a [spatial index](https://github.com/mourner/flatbush) and calculate [Douglas--Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) weights
-3. Build and return zoom-optimized tiles on demand
+3. Build zoom-optimized 512x512 pixel tiles on demand
+4. Render the tiles as individual path layers
 
-The tiles themselves are 512x512 pixel path layers.
+Here is what it looks like at low zoom:
 
-![](img/tiles-eu.png "Tiles with a negative buffer")
+![](img/tiles-eu.png "Tiles at low zoom")
 
-The time it takes to generate the tile is heavily dependent on the current zoom level. A tile that covers the whole of Germany takes around 100 ms to create, while the smaller, more zoomed in tiles take something in the single digits.
+The time it takes to generate tiles is heavily dependent on the current zoom level, because they stay the same size. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to create and a tile at high zoom levels takes between one and ten milliseconds.
 
-There is an image with more zoom.
-
-![](img/tiles-de.png "Tiles with a negative buffer")
+![](img/tiles-de.png "Tiles at medium zoom")
 
 <!--
 ## custom.gl
 - As per usual with code. Less is more and less is faster (when moving from tiles to GL)
+- More control about what is being done
 
 ## Vector Tiles
 The next step here would be creating proper vector tiles.
