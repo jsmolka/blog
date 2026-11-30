@@ -21,7 +21,7 @@ It seems like the barely used DRAM sitting in my own computer wasn't enough.
 I wanted to report some precise numbers here, but the heap size of Chrome and its usage displayed in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
 
 ## deck.gl
-The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles for the map's current viewport.
+The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles optimized for the map's current zoom.
 
 [^title]: I came up with the title of this post while writing the deck.gl implementation. It sounded nice and kept the alliteration theme of the series going. The final implementation doesn't even use tiles, so there's that.
 
@@ -36,18 +36,39 @@ Here is what it looks like at low zoom:
 
 ![](img/tiles-eu.png "Tiles at low zoom")
 
-The time it takes to generate tiles is heavily dependent on the current zoom level, because they stay the same size. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to create and a tile at high zoom levels takes between one and ten milliseconds.
+The time it takes to generate tiles is heavily dependent on the zoom level, because tiles always have the same pixel dimensions. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to build, while a tile at a high zoom takes less than a millisecond.
 
 ![](img/tiles-de.png "Tiles at medium zoom")
 
-<!--
-## custom.gl
-- As per usual with code. Less is more and less is faster (when moving from tiles to GL)
-- More control about what is being done
+I thought this was the final version, but then I tested it on my smartphone and the performance was horrible. I guess my computer [^specs] is a bad benchmark for performance. So we have to go even deeper down the rabbit hole.
 
+[^specs]: AMD Ryzen 9 5900X, RTX 2080, 32 GB DDR4
+
+## custom.gl
+As per usual with code: less is elegant and less is faster. Nothing is faster than no code at all. Using libraries for abstraction and time efficiency makes sense, but sometimes hand writing the performance critical stuff is worth it.
+
+
+Here is the new workflow:
+
+1. Decode the binary data
+2. Create three LODs for low, medium and high zoom
+3. Each layer is optimized for a certain zoom level with [simplify.js](https://github.com/mourner/simplify-js)
+4. Each layer is recursively chunked into quadrants until it contains less than 250,000 segments
+5. Render chunks within the current map viewport
+
+Here is what is looks like at low zoom:
+
+![](img/chunks-eu.png "Chunks at low zoom")
+
+
+
+An interesting thing to note here is that the quadrants of France are much wider than the other ones. That's because it's a colonial country and the bounding box therefore also includes provinces like French Guinea in South America and Réunion in Africa.
+
+![](img/chunks-de.png "Chunks at medium zoom")
+
+<!--
 ## Vector Tiles
 The next step here would be creating proper vector tiles.
 https://docs.mapbox.com/mapbox-tiling-service/guides/
 But this doesn't fit into the workflow (GitHub action to update -> deployment on Vercel)
--->
-
+ -->
