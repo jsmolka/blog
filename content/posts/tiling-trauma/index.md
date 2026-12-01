@@ -58,13 +58,14 @@ Here is the new workflow:
 
 Here is what is looks like at low zoom:
 
-![](img/chunks-eu.png "Chunks at low zoom")
 
 
 
 An interesting thing to note here is that the quadrants of France are much wider than the other ones. That's because it's a colonial country and the bounding box therefore also includes provinces like French Guinea in South America and Réunion in Africa.
 
-![](img/chunks-de.png "Chunks at medium zoom")
+![](img/chunks-de.png "Chunks")
+![](img/chunks-es.png "Chunks")
+![](img/chunks-fr.png "Chunks")
 
 <!--
 ## Vector Tiles
