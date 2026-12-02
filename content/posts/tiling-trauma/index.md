@@ -45,7 +45,7 @@ I thought this was the final version, but then I tested it on my smartphone and 
 [^specs]: AMD Ryzen 9 5900X, RTX 2080, 32 GB DDR4
 
 ## custom.gl
-As per usual with code: less is elegant and less is faster. Nothing is faster than no code at all. Using libraries for abstraction and time efficiency makes sense, but sometimes hand writing the performance critical stuff is worth it.
+As per usual with code: less is elegant and less is faster. Nothing beats the performance of well thought out code or even code that didn't run in the first place. Libraries are fine for abstraction and time efficiency of the scaffolding, but sometimes hand writing the hot path makes sense when performance matters.
 
 
 Here is the new workflow:
@@ -56,16 +56,29 @@ Here is the new workflow:
 4. Each layer is recursively chunked into quadrants until it contains less than 250,000 segments
 5. Render chunks within the current map viewport
 
-Here is what is looks like at low zoom:
+Here is what is looks like for Germany:
 
+![](img/chunks-de.png "Chunks of Germany")
 
+The chunks are recursively divided into quadrants until each one contains less than 250,000 segments. This prevents lag at high zoom on lower end hardware. During rendering, the bounds of each chunk are compared to the map's current viewport and the ones on the outside are skipped.
 
+```js
+for (const chunk of this.lod.chunks) {
+  if (intersects(this.map.getBounds(), chunk.bounds)) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, chunk.segmentBuffer);
+    // Rendering in progress...
+    gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  }
+}
+```
 
-An interesting thing to note here is that the quadrants of France are much wider than the other ones. That's because it's a colonial country and the bounding box therefore also includes provinces like French Guinea in South America and Réunion in Africa.
+Chunking looks nice and uniform for rectangular countries, but can become pretty wild for _irregular_ ones. Spain has the Canary Islands in the Atlantic, which causes the bounding box to extend far into the South:
 
-![](img/chunks-de.png "Chunks")
-![](img/chunks-es.png "Chunks")
-![](img/chunks-fr.png "Chunks")
+![](img/chunks-es.png "Chunks of Spain")
+
+But nothing beats our colonial friend France.
+
+![](img/chunks-fr.png "Chunks of colonial France")
 
 <!--
 ## Vector Tiles
