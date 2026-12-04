@@ -4,13 +4,12 @@ tags: ["poi", "cycling", "programming"]
 date: 2026-11-28T20:06:12+01:00
 type: post
 ---
-
-Welcome the third installment of this unexpected [mini series](/tags/poi) about mapping. In the [last episode](/posts/coordinate-compression), we created a codec to store a large number of polylines in size-optimized files. In todays episode, we will put them on the map. I took me three attempts to come up with something efficient enough to run on mobile devices, so I will discuss each one of them and its pros/cons.
+Welcome to the third installment of this unexpected [mini series](/tags/poi) about mapping. In the [previous post](/posts/coordinate-compression), we created a codec to store a large number of polylines in size-optimized binary files. Now we will put them on the map. It took me three attempts to come up with something efficient enough to run on mobile devices.
 
 ## GeoJSON
-The [first version](https://github.com/jsmolka/poi/releases/tag/1.3.0) used Mapbox's own [data source and renderer](https://docs.mapbox.com/style-spec/reference/sources/#geojson). It was easy to implement: decode the binary data and convert it to GeoJSON with [Turf.js](https://turfjs.org/). _That was easy_, I thought and enabled countries one by one until Chromed looked at me with a frowny face!
+The [initial version](https://github.com/jsmolka/poi/releases/tag/1.3.0) used the [GeoJSON data source and renderer](https://docs.mapbox.com/style-spec/reference/sources/#geojson) provided by [Mapbox GL JS](https://github.com/mapbox/mapbox-gl-js). It was a breeze to get up and running: decode the binary data and convert it with [Turf.js](https://turfjs.org/). _That was easy_, I thought and enabled all countries one by one until Chromed looked at me with a frowny face!
 
-![](img/snap.png "Aw, snap! Out of memory!")
+![](img/snap.png "Aw, snap! Out of memory! :(")
 
 It seems like the barely used DRAM sitting in my own computer wasn't enough.
 
@@ -18,10 +17,10 @@ It seems like the barely used DRAM sitting in my own computer wasn't enough.
 >
 > <cite>Sam Altman</cite>
 
-I wanted to report some precise numbers here, but the heap size of Chrome and its usage displayed in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
+I wanted to report some accurate numbers here, but the heap size reported by Chrome and its usage displayed in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
 
 ## deck.gl
-The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles optimized for the map's current zoom.
+The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles optimized for the current zoom.
 
 [^title]: I came up with the title of this post while writing the deck.gl implementation. It sounded nice and kept the alliteration theme of the series going. The final implementation doesn't even use tiles, so there's that.
 
@@ -36,7 +35,7 @@ Here is what it looks like at low zoom:
 
 ![](img/tiles-eu.png "Tiles at low zoom")
 
-The time it takes to generate tiles is heavily dependent on the zoom level, because tiles always have the same pixel dimensions. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to build, while a tile at a high zoom takes less than a millisecond.
+The time it takes to generate tiles is heavily dependent on the zoom, because tiles always have the same pixel dimensions. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to build, while a tile at a high zoom takes less than a millisecond.
 
 ![](img/tiles-de.png "Tiles at medium zoom")
 
@@ -45,8 +44,7 @@ I thought this was the final version, but then I tested it on my smartphone and 
 [^specs]: AMD Ryzen 9 5900X, RTX 2080, 32 GB DDR4
 
 ## custom.gl
-As per usual with code: less is elegant and less is faster. Nothing beats the performance of well thought out code or even code that didn't run in the first place. Libraries are fine for abstraction and time efficiency of the scaffolding, but sometimes hand writing the hot path makes sense when performance matters.
-
+As always with code: less is more. Nothing beats the performance of elegant and well thought out code or even code that didn't run in the first place. Libraries are fine for abstraction and time efficiency of the scaffolding, but sometimes hand writing the hot path makes sense when performance matters.
 
 Here is the new workflow:
 
@@ -88,9 +86,10 @@ Here it is in all its chunked glory:
 
 ![](img/chunks-fr.png "Chunks of France")
 
-<!--
-## Vector Tiles
-The next step here would be creating proper vector tiles.
-https://docs.mapbox.com/mapbox-tiling-service/guides/
-But this doesn't fit into the workflow (GitHub action to update -> deployment on Vercel)
- -->
+## Conclusion
+That's where I draw the line. The data is [heavily compressed](/posts/coordinate-compression) and the performance is good on lower end hardware and smartphones. An ideal version of poi would make use of [custom vector tiles](https://docs.mapbox.com/mapbox-tiling-service/guides/), but that would be taking it a step too far. It also doesn't work with the two hard project restrictions:
+
+1. [100 MB](https://vercel.com/docs/limits#general-limits) static file limit on Vercel
+2. Data updates using GitHub actions
+
+Endings are hard. This is one of the worst. Bye.
