@@ -60,7 +60,7 @@ Here is what is looks like for Germany:
 
 ![](img/chunks-de.png "Chunks of Germany")
 
-The chunks are recursively divided into quadrants until each one contains less than 250,000 segments. This prevents lag at high zoom on lower end hardware. During rendering, the bounds of each chunk are compared to the map's current viewport and the ones on the outside are skipped.
+The chunks are recursively divided into quadrants until each one contains less than 250,000 segments. This prevents lag at high zoom on lower end hardware. During rendering, the bounds of each chunk are compared to the map's current viewport.
 
 ```js
 for (const chunk of this.lod.chunks) {
@@ -72,13 +72,21 @@ for (const chunk of this.lod.chunks) {
 }
 ```
 
-Chunking looks nice and uniform for rectangular countries, but can become pretty wild for _irregular_ ones. Spain has the Canary Islands in the Atlantic, which causes the bounding box to extend far into the South:
+Chunking looks nice and uniform for rectangular countries, but can become interesting for elongated or island-containing ones. Spain has the Canary Islands in the Atlantic, which extends the bounding box far into the South:
 
 ![](img/chunks-es.png "Chunks of Spain")
 
-But nothing beats our colonial friend France.
+But nothing beats France with its overseas [territories](https://en.wikipedia.org/wiki/Overseas_territory_(France)) and [departments](https://en.wikipedia.org/wiki/Overseas_departments_and_regions_of_France):
 
-![](img/chunks-fr.png "Chunks of colonial France")
+- [Saint Pierre and Miquelon](https://en.wikipedia.org/wiki/Saint_Pierre_and_Miquelon) in the North Atlantic Ocean
+- [French West Indies](https://en.wikipedia.org/wiki/French_West_Indies) in the Caribbean
+- [French Guiana](https://en.wikipedia.org/wiki/French_Guiana) in South America
+- [French Polynesia](https://en.wikipedia.org/wiki/French_Polynesia), [Wallis and Futuna](https://en.wikipedia.org/wiki/Wallis_and_Futuna), and [New Caledonia](https://en.wikipedia.org/wiki/New_Caledonia) in the South Pacific Ocean
+- [French Southern and Antarctic Lands](https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands), [Réunion](https://en.wikipedia.org/wiki/R%C3%A9union), and [Mayotte](https://en.wikipedia.org/wiki/Mayotte) in the Indian Ocean
+
+Here it is in all its chunked glory:
+
+![](img/chunks-fr.png "Chunks of France")
 
 <!--
 ## Vector Tiles
