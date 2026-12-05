@@ -1,13 +1,13 @@
 ---
 title: "Tiling Trauma"
 tags: ["poi", "cycling", "programming"]
-date: 2026-11-28T20:06:12+01:00
+date: 2026-12-05T13:00:00+01:00
 type: post
 ---
-Welcome to the third installment of this unexpected [mini series](/tags/poi) about mapping. In the [previous post](/posts/coordinate-compression), we created a codec to store a large number of polylines in size-optimized binary files. Now we will put them on the map. It took me three attempts to come up with something efficient enough to run on mobile devices.
+Welcome to the third installment of this unexpected [mini-series](/tags/poi) about mapping. In the [previous post](/posts/coordinate-compression), we created a custom codec to store a large number of polylines in size-optimized binary files. Now we will put them on the map. It took me three attempts to come up with something efficient enough to run on mobile devices.
 
 ## GeoJSON
-The [initial version](https://github.com/jsmolka/poi/releases/tag/1.3.0) used the [GeoJSON data source and renderer](https://docs.mapbox.com/style-spec/reference/sources/#geojson) provided by [Mapbox GL JS](https://github.com/mapbox/mapbox-gl-js). It was a breeze to get up and running: decode the binary data and convert it with [Turf.js](https://turfjs.org/). _That was easy_, I thought and enabled all countries one by one until Chromed looked at me with a frowny face!
+The [initial version](https://github.com/jsmolka/poi/releases/tag/1.3.0) used the [GeoJSON data source and renderer](https://docs.mapbox.com/style-spec/reference/sources/#geojson) provided by [Mapbox GL JS](https://github.com/mapbox/mapbox-gl-js). It was a breeze to get up and running: decode the binary data and convert it with [Turf.js](https://turfjs.org/). _That was easy_, I thought, and enabled all countries one by one until Chrome looked at me with a frowny face!
 
 ![](img/snap.png "Aw, snap! Out of memory! :(")
 
@@ -17,12 +17,12 @@ It seems like the barely used DRAM sitting in my own computer wasn't enough.
 >
 > <cite>Sam Altman</cite>
 
-I wanted to report some accurate numbers here, but the heap size reported by Chrome and its usage displayed in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
+I wanted to present some accurate numbers here, but the heap size reported by Chrome and its RAM usage in the task manager don't match up at all. So I am skipping this part. Suffice to say, this isn't the solution we are looking for.
 
 ## deck.gl
-The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles optimized for the current zoom.
+The [next version](https://github.com/jsmolka/poi/releases/tag/1.4.0) used [deck.gl](https://deck.gl/), a GPU-powered data visualization framework. Its [path layer](https://deck.gl/docs/api-reference/layers/path-layer) can render polylines, but showing all of them at full detail simultaneously leads to performance problems on lower-end hardware. So we move over to the [tile layer](https://deck.gl/docs/api-reference/geo-layers/tile-layer) [^title] and dynamically create tiles optimized for the current zoom.
 
-[^title]: I came up with the title of this post while writing the deck.gl implementation. It sounded nice and kept the alliteration theme of the series going. The final implementation doesn't even use tiles, so there's that.
+[^title]: I came up with the title of this post while writing the deck.gl implementation. It sounded nice and kept the alliteration theme of the series going. The final implementation doesn't even use tiles.
 
 The workflow looks something like this:
 
@@ -35,30 +35,30 @@ Here is what it looks like at low zoom:
 
 ![](img/tiles-eu.png "Tiles at low zoom")
 
-The time it takes to generate tiles is heavily dependent on the zoom, because tiles always have the same pixel dimensions. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany takes around 100 ms to build, while a tile at a high zoom takes less than a millisecond.
+The time it takes to generate tiles is heavily dependent on the zoom, because they always have the same pixel dimensions. Therefore, tiles at a low zoom contain more data. A tile covering the whole of Germany is built in around 100 ms, while one at high zoom needs less than a millisecond.
 
 ![](img/tiles-de.png "Tiles at medium zoom")
 
-I thought this was the final version, but then I tested it on my smartphone and the performance was horrible. I guess my computer [^specs] is a bad benchmark for performance. So we have to go even deeper down the rabbit hole.
+I thought this was the final version until I tested it on my smartphone. The performance was horrible. I guess my old gaming PC [^specs] is a bad benchmark. So we have to go even deeper down the performance rabbit hole.
 
 [^specs]: AMD Ryzen 9 5900X, RTX 2080, 32 GB DDR4
 
 ## custom.gl
-As always with code: less is more. Nothing beats the performance of elegant and well thought out code or even code that didn't run in the first place. Libraries are fine for abstraction and time efficiency of the scaffolding, but sometimes hand writing the hot path makes sense when performance matters.
+As always with code: less is more. External libraries are great for increased development speed and reduced mental load, but sometimes handwriting a custom solution for the hot path is worth it when performance really matters. By nature, it will skip unnecessary abstractions and focus on the main task at hand. In our case, rendering hundreds of thousands of polylines on a map.
 
 Here is the new workflow:
 
 1. Decode the binary data
-2. Create three LODs for low, medium and high zoom
-3. Each layer is optimized for a certain zoom level with [simplify.js](https://github.com/mourner/simplify-js)
-4. Each layer is recursively chunked into quadrants until it contains less than 250,000 segments
-5. Render chunks within the current map viewport
+2. Create levels of detail for low, medium and high zoom
+3. Optimize the polylines for the zoom using [simplify.js](https://github.com/mourner/simplify-js)
+4. Recursively chunk the polylines into quadrants
+5. Render chunks within the map viewport
 
-Here is what is looks like for Germany:
+This is what it looks like for Germany:
 
 ![](img/chunks-de.png "Chunks of Germany")
 
-The chunks are recursively divided into quadrants until each one contains less than 250,000 segments. This prevents lag at high zoom on lower end hardware. During rendering, the bounds of each chunk are compared to the map's current viewport.
+Chunks are recursively divided into quadrants until each one contains less than 250,000 line segments. This prevents lag at high zoom on lower-end hardware. During rendering, the bounds of each chunk are compared to the current viewport, and the ones outside of it are skipped.
 
 ```js
 for (const chunk of this.lod.chunks) {
@@ -70,7 +70,7 @@ for (const chunk of this.lod.chunks) {
 }
 ```
 
-Chunking looks nice and uniform for rectangular countries, but can become interesting for elongated or island-containing ones. Spain has the Canary Islands in the Atlantic, which extends the bounding box far into the South:
+Chunks look nice and uniform for rectangular countries but can become pretty interesting for elongated or island-containing ones. Spain has the Canary Islands in the Atlantic, which extends the bounding box far into the South:
 
 ![](img/chunks-es.png "Chunks of Spain")
 
@@ -82,14 +82,14 @@ But nothing beats France with its overseas [territories](https://en.wikipedia.or
 - [French Polynesia](https://en.wikipedia.org/wiki/French_Polynesia), [Wallis and Futuna](https://en.wikipedia.org/wiki/Wallis_and_Futuna), and [New Caledonia](https://en.wikipedia.org/wiki/New_Caledonia) in the South Pacific Ocean
 - [French Southern and Antarctic Lands](https://en.wikipedia.org/wiki/French_Southern_and_Antarctic_Lands), [Réunion](https://en.wikipedia.org/wiki/R%C3%A9union), and [Mayotte](https://en.wikipedia.org/wiki/Mayotte) in the Indian Ocean
 
-Here it is in all its chunked glory:
+Here it is in all its chunky glory:
 
 ![](img/chunks-fr.png "Chunks of France")
 
 ## Conclusion
-That's where I draw the line. The data is [heavily compressed](/posts/coordinate-compression) and the performance is good on lower end hardware and smartphones. An ideal version of poi would make use of [custom vector tiles](https://docs.mapbox.com/mapbox-tiling-service/guides/), but that would be taking it a step too far. It also doesn't work with the two hard project restrictions:
+And that's about it. The data is compressed with a [custom codec](/posts/coordinate-compression), and the performance is acceptable on lower-end hardware. An ideal version of poi would use [custom vector tiles](https://docs.mapbox.com/mapbox-tiling-service/guides/), but those would take it a step too far and don't work well with the restrictions imposed on the project:
 
-1. [100 MB](https://vercel.com/docs/limits#general-limits) static file limit on Vercel
-2. Data updates using GitHub actions
+- [100 MB](https://vercel.com/docs/limits#general-limits) static file limit on Vercel
+- Automatic updates with GitHub actions
 
-Endings are hard. This is one of the worst. Bye.
+Endings are hard. Bye.
