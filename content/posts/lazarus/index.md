@@ -8,6 +8,10 @@ type: post
 >
 > <cite>John 11:17, 25, 43-44</cite>
 
+- ![](img/bg-smb.png)
+- ![](img/bg-dk.png)
+{.fluent}
+
 <!--
 - [Pointer problems](https://github.com/jsmolka/spirit/commit/7e595b454f4a1697d17876e535560d0288ead62f)
   - [Proudly declared it an non-issue](https://www.smolka.dev/posts/christmas-spirit#into-the-unknown)
