@@ -8,9 +8,37 @@ type: post
 >
 > <cite>John 11:17, 25, 43-44</cite>
 
-- ![](img/bg-smb.png)
-- ![](img/bg-dk.png)
+- ![](img/background-mario.png)
+- ![](img/background-dk.png)
 {.fluent}
+
+- ![](img/nestest-error.png)
+- ![](img/nestest-ok.png)
+{.fluent}
+
+```
+implied instruction tests
+-------------------------
+03Eh - INX/DEX/INY/DEY did something bad
+03Fh - INY/DEY messed up overflow or carry
+040h - INX/DEX messed up overflow or carry
+041h - TAY did something bad (changed wrong regs, messed up flags)
+042h - TAX did something bad (changed wrong regs, messed up flags)
+043h - TYA did something bad (changed wrong regs, messed up flags)
+044h - TXA did something bad (changed wrong regs, messed up flags)
+045h - TXS didn't set flags right, or TSX touched flags and it shouldn't have
+```
+
+```diff-rust
+ // Transfer X to stack pointer
+ pub fn txs(&mut self, _: Option<u16>) -> u8 {
+     self.sp = self.x;
+-     self.p.set_zn(self.sp);
+     0
+ }
+```
+
+[TXS](https://www.masswerk.at/6502/6502_instruction_set.html#TXS)
 
 <!--
 - [Pointer problems](https://github.com/jsmolka/spirit/commit/7e595b454f4a1697d17876e535560d0288ead62f)
