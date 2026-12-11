@@ -4,26 +4,26 @@ tags: ["workin", "cycling", "programming"]
 date: 2026-12-09T21:54:15+01:00
 type: post
 ---
-With the not-so-recent [acquisition of Rouvy by Zwift](https://support.rouvy.com/hc/en-us/articles/46200881577489-ROUVY-has-been-acquired-by-Zwift) and the subsequent release of [Zwift Plus](https://www.zwift.com/zwift-plus) with features like AI coaching and video routes, workin is put into zugzwang. That's why I am incredibly excited to use workin's [third birthday](https://github.com/jsmolka/workin/releases/tag/1.0.0) as an occasion to unveil: **workin+**.
+With the not-so-recent [acquisition of Rouvy by Zwift](https://support.rouvy.com/hc/en-us/articles/46200881577489-ROUVY-has-been-acquired-by-Zwift) and the subsequent release of [Zwift Plus](https://www.zwift.com/zwift-plus) with features like AI coaching and video routes, workin is put into zugzwang. That's why I am incredibly excited to use workin's [third birthday](https://github.com/jsmolka/workin/releases/tag/1.0.0) as an occasion to announce **workin+**.
 
 ## Your New Coach: Lacto
-As AI continues to bleed into every facette of our modern life. [^roofy]
+As AI continues to bleed into every facet of our modern life. [^roofy]
 
-[^roofy]: One of the customers at my job is a company developing solar mounting systems. Much of their software is centered around the roof and where to position solar modules on it. They thought about introducing an AI assistant called **Roofy**. The idea didn't survive.
+[^roofy]: One of the customers at my job is developing mounting systems for solar panels. Much of their software revolves around roofs and how to place solar modules on them. They floated the idea of introducing an AI assistant called **Roofy**. The idea did not make it to production.
 
-## CX
-workin is proud to announce a multi-year partnership with the UCI cyclo-cross world cup. Unlike our competitor Zwift, we will use this opportunity to capture exclusive on-rider footage of the world's elite. You will be able to watch this footage during your workouts and experience the harsh winter weather up close from the comfort of your cozy living room.
+## Embrace Discomfort: CX
+workin is proud to announce a partnership with the [UCI Cyclo-cross World Cup](https://www.ucicyclocrossworldcup.com/en). Unlike our competitor Zwift, who has partnered with the [Tour de France Femme](https://www.zwift.com/watchthefemmes), we will use this opportunity to capture exclusive on-rider footage of the world's elite. You will be able to watch this footage during your workouts and experience the harsh winter weather from the comfort of your living room.
 
-Be Mathieu van der Poel as he attacks the competition and goes on an epic solo. Following him on every steep slope, every barrier [^barrier] and every stair step. Place your bike next to a treadmill and switch between the two for full immersion, or watch in awe from your smart trainer. The choice is yours.
+![](img/cx.png "Excuse the AI slop. We don't have footage yet.")
 
-[^barrier]: If you happen to own a Wahoo Kickr Climb, every bunny hop will be simulated in real time for maximum immersion.
+Watch Mathieu van der Poel as he attacks the competition and goes on an epic solo ride. Follow him through all the technical sections that make up your favorite courses: steep hills, technical turns, off-chamber sections, sand, mud and other slippery surfaces. Barriers are especially fun if you own a Wahoo Kickr Climb, which will mimic the jump by raising and lowering the front wheel.
 
 ## Stay Stimulated: Flappy Bike
-With all of social media competing for your attention, it is becoming increasingly difficult to stay focused during VO<sub>2</sub>max sessions. The temptation to throw the towel, both literally and figuratively, and grab that smartphone for some instant dopamine is increasing with each completed interval. Our solution: **Flappy Bike**, a completely [novel idea](https://en.wikipedia.org/wiki/Flappy_Bird).
+With all of social media competing for your attention, it is becoming increasingly difficult to stay focused during VO<sub>2,max</sub> sessions. The temptation to throw the towel, both literally and figuratively, and grab that damn smartphone for some sweet dopamine is increasing with each completed interval. Our solution: **Flappy Bike**, a completely [novel idea](https://en.wikipedia.org/wiki/Flappy_Bird) to keep you stimulated between intervals.
 
-Safely navigate the bike through a challenging course of blue bars. Errors are punished by raising the current interval intensity by one percent each time you hit a wall. In order to keep you off the phone, we have partnered not with [fucking SRAM](https://www.youtube.com/watch?v=Tsk3zAZyLaQ), but with Shimano for the integration of their Di2 technology. Press any button on the shifter of your reasonably-priced Dura Ace groupset to bunny-hop.
+![](img/flappy-bike.png "Experience 6x4 intervals in a new way!")
 
-![](img/flappy-bike.png "Experience 6x4 intervals in the new way!")
+Safely navigate the bike through a challenging course of blue bars. Errors are punished by raising the current intensity one percent each time a wall is hit. In order to keep you off the phone during play, we have partnered not with [fucking SRAM](https://www.youtube.com/watch?v=Tsk3zAZyLaQ), but with Shimano for the integration of their Di2 technology. Press any button on the shifter of your reasonably-priced Dura Ace groupset to bunny-hop.
 
 ## Pricing
-Thanks to our partners mentioned throughout this post, we only need to increase the price by 100%. Starting January, the price of workin will be increased by 100%. Yearly subscribers get an additional 20% off the plus plan.
+Thanks to the new partners mentioned in this post, we only need to raise the price of workin by 25%. Thus, starting in January, the monthly subscription cost will increase from €0 to €0. Yearly subscribers will get an additional 50% off. We hope for your understanding and are grateful for you continued support. Without the two of you, the app would not be the same. Keep working out --- _ehhh_ --- in.
