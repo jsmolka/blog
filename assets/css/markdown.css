@@ -203,12 +203,8 @@
     }
   }
 
-  sub,
-  sup {
-    font-size: var(--text-sm);
-  }
-
   :is(sub, sup)[id^='fnref'] {
+    font-size: var(--text-sm);
     vertical-align: baseline;
   }
 
