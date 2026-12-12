@@ -1,5 +1,4 @@
-# Block AI training and data collection
-# https://github.com/ai-robots-txt/ai.robots.txt/blob/main/table-of-bot-metrics.md
+# https://github.com/ai-robots-txt
 User-agent: __usage_ai-training
 User-agent: Amazonbot
 User-agent: Applebot-Extended
