@@ -9,7 +9,7 @@ With the not-so-recent [acquisition of Rouvy by Zwift](https://support.rouvy.com
 ## Your New Coach: Lacto
 As AI continues to bleed into every facet of our modern life. [^roofy]
 
-[^roofy]: One of the customers at my job is developing mounting systems for solar panels. Much of their software revolves around roofs and how to place solar modules on them. They floated the idea of introducing an AI assistant called **Roofy**. The idea did not make it to production.
+[^roofy]: One of the customers at my job is developing mounting systems for solar panels. Much of their software revolves around roofs and how to distribute solar panels on them. They floated the idea of introducing an AI assistant with the wonderful name **Roofy**. Needless to say, the idea did not make it to production.
 
 ## Embrace Discomfort: CX
 workin is proud to announce a partnership with the [UCI Cyclo-cross World Cup](https://www.ucicyclocrossworldcup.com/en). Unlike our competitor Zwift, who has partnered with the [Tour de France Femme](https://www.zwift.com/watchthefemmes), we will use this opportunity to capture exclusive on-rider footage of the world's elite. You will be able to watch this footage during your workouts and experience the harsh winter weather from the comfort of your living room.
