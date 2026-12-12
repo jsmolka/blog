@@ -1,4 +1,4 @@
-# https://github.com/ai-robots-txt
+# https://github.com/ai-robots-txt/ai.robots.txt
 User-agent: __usage_ai-training
 User-agent: Amazonbot
 User-agent: Applebot-Extended
